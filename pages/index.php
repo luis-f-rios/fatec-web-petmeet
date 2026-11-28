@@ -1,5 +1,6 @@
 <?php
     include "../includes/header.php";
+    require_once "../auth/auth_login_usuario.php";
 ?>
 
 <!DOCTYPE html>

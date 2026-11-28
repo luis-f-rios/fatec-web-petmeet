@@ -2,6 +2,6 @@
     $comp = "localhost";
     $user ="root";
     $senha = "";
-    $db = "sistema-adocao";
+    $db = "db_adocao";
     $con = mysqli_connect($comp, $user, $senha, $db);
 ?>

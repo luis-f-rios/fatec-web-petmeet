@@ -1,73 +1,49 @@
-DROP DATABASE IF EXISTS adocao_animais;
-CREATE DATABASE adocao_animais;
-USE adocao_animais;
+DROP DATABASE IF EXISTS db_adocao;
+CREATE DATABASE db_adocao CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;/*permite acentos*/
+USE db_adocao;
 
-CREATE TABLE niveis_usuario (
-    id   TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(30) NOT NULL,
-    PRIMARY KEY (id),
-    UNIQUE KEY uq_nivel_nome (nome)
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS usuario(
+    id_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nome_usuario VARCHAR(255) NOT NULL,
+    login_usuario VARCHAR(255) NOT NULL,
+    senha_usuario CHAR(64) NOT NULL,/*senha_usuario=SHA-256(senha+salt), salt_usuario=SHA-256(login)*/
+    salt_usuario CHAR(64) NOT NULL,
+    email_usuario VARCHAR(255) NOT NULL,
+    telefone_usuario VARCHAR(20),
+    nivel_usuario INT NOT NULL DEFAULT 3,/*1=admin, 2=ong, 3=usuario comum*/
+    UNIQUE(login_usuario),
+    UNIQUE(email_usuario)
+)AUTO_INCREMENT = 1;
 
-CREATE TABLE usuarios (
-    id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nome       VARCHAR(100) NOT NULL,
-    login      VARCHAR(50)  NOT NULL,
-    senha_hash CHAR(64)     NOT NULL,
-    salt       CHAR(64)     NOT NULL,
-    email      VARCHAR(120) NOT NULL,
-    telefone   VARCHAR(20)  NULL,
-    nivel_id   TINYINT UNSIGNED NOT NULL,
-    criado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    UNIQUE KEY uq_usuario_login (login),
-    UNIQUE KEY uq_usuario_email (email),
-    CONSTRAINT fk_usuario_nivel FOREIGN KEY (nivel_id) REFERENCES niveis_usuario (id)
-) ENGINE=InnoDB;
+/*criar primeiro admin*/
+INSERT INTO usuario(id_usuario, nome_usuario, login_usuario, senha_usuario, salt_usuario, email_usuario, nivel_usuario) 
+VALUES (1, "Administrador", "admin", SHA2(CONCAT("Admin@123", SHA2("admin", 256)), 256), SHA2("admin", 256), "admin@email.com", 1);
+/*login do admin: admin, senha: Admin@123*/
 
-CREATE TABLE animais (
-    id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nome          VARCHAR(60) NOT NULL,
-    especie       ENUM('cachorro','gato','outro') NOT NULL,
-    raca          VARCHAR(60) NULL,
-    sexo          ENUM('M','F') NOT NULL,
-    porte         ENUM('pequeno','medio','grande') NOT NULL,
-    idade_meses   SMALLINT UNSIGNED NULL,
-    descricao     TEXT NULL,
-    status        ENUM('disponivel','em_processo','adotado') NOT NULL DEFAULT 'disponivel',
-    cadastrado_por INT UNSIGNED NOT NULL,
-    data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    KEY idx_animal_status (status),
-    CONSTRAINT fk_animal_usuario FOREIGN KEY (cadastrado_por) REFERENCES usuarios (id)
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS animal(
+    id_animal INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nome_animal VARCHAR(255) NOT NULL,
+    especie_animal VARCHAR(50) NOT NULL,
+    raca_animal VARCHAR(255),
+    sexo_animal VARCHAR(10) NOT NULL,
+    porte_animal VARCHAR(20) NOT NULL,
+    idade_animal INT,
+    descricao_animal TEXT,
+    descricao_ong TEXT,/*descricao que a ONG vai atualizar regularmente*/
+    status_animal VARCHAR(20) NOT NULL DEFAULT "disponivel",
+    imagem_animal VARCHAR(255),
+    id_usuario INT NOT NULL,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+)AUTO_INCREMENT = 1;
 
-CREATE TABLE animal_imagens (
-    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    animal_id    INT UNSIGNED NOT NULL,
-    nome_arquivo VARCHAR(255) NOT NULL,
-    legenda      VARCHAR(150) NULL,
-    enviado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    KEY idx_imagem_animal (animal_id),
-    CONSTRAINT fk_imagem_animal FOREIGN KEY (animal_id) REFERENCES animais (id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
-CREATE TABLE solicitacoes_adocao (
-    id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    animal_id        INT UNSIGNED NOT NULL,
-    adotante_id      INT UNSIGNED NOT NULL,
-    mensagem         TEXT NULL,
-    status           ENUM('pendente','aprovada','recusada') NOT NULL DEFAULT 'pendente',
-    data_solicitacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    KEY idx_sol_status (status),
-    CONSTRAINT fk_sol_animal FOREIGN KEY (animal_id) REFERENCES animais (id) ON DELETE CASCADE,
-    CONSTRAINT fk_sol_adotante FOREIGN KEY (adotante_id) REFERENCES usuarios (id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
-INSERT INTO niveis_usuario (id, nome) VALUES
-(1, 'Administrador'), (2, 'Voluntário'), (3, 'Adotante');
-
-INSERT INTO usuarios (nome, login, senha_hash, salt, email, nivel_id)
-VALUES ('Administrador', 'admin', SHA2(CONCAT('Admin@123', SHA2('admin', 256)), 256), SHA2('admin', 256), 'admin@adocao.local', 1);
+CREATE TABLE IF NOT EXISTS adocao(
+    id_adocao INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    mensagem_adocao TEXT,
+    status_adocao VARCHAR(20) NOT NULL DEFAULT "pendente",
+    data_adocao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_animal INT NOT NULL,
+    id_usuario INT NOT NULL,
+    UNIQUE(id_animal, id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES animal(id_animal) ON DELETE CASCADE,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
+)AUTO_INCREMENT = 1;

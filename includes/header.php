@@ -1,5 +1,5 @@
 <?php
-    //somente leitura da sessão para montar o menu (a sessão é iniciada pela página)
+    //leitura da sessao pra montar o menu
     $pagina_atual = basename($_SERVER['PHP_SELF']);
     $logado = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['id_usuario']);
     $nivel_menu = $logado ? (int) ($_SESSION['nivel_usuario'] ?? 0) : 0;
@@ -9,7 +9,6 @@
     <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Menu principal">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
-                <svg class="brand-paw" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" focusable="false"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="22" cy="42" rx="9" ry="12" transform="rotate(-20 22 42)"/><ellipse cx="40" cy="26" rx="9" ry="13" transform="rotate(-6 40 26)"/><ellipse cx="60" cy="26" rx="9" ry="13" transform="rotate(6 60 26)"/><ellipse cx="78" cy="42" rx="9" ry="12" transform="rotate(20 78 42)"/></svg>
                 <span>PetMeet</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">

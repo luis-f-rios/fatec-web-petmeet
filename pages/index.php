@@ -10,12 +10,10 @@
         return htmlspecialchars($texto ?? '', ENT_QUOTES, 'UTF-8');
     }
 
-    //animais disponíveis, do mais novo cadastro para o mais antigo
+    //animais do mais novo para o mais antigo
+    //inner join pra relacionar animal e ong que adicionou ele
     $sql = "SELECT a.id_animal, a.nome_animal, a.especie_animal, a.raca_animal, a.sexo_animal, a.porte_animal, a.idade_animal, a.descricao_animal, a.imagem_animal, u.nome_usuario AS nome_ong
-            FROM animal a
-            INNER JOIN usuario u ON u.id_usuario = a.id_usuario
-            WHERE a.status_animal = 'disponivel'
-            ORDER BY a.id_animal DESC";
+            FROM animal a INNER JOIN usuario u ON u.id_usuario = a.id_usuario WHERE a.status_animal = 'disponivel' ORDER BY a.id_animal DESC";
     $stmt = mysqli_stmt_init($con);
     mysqli_stmt_prepare($stmt, $sql);
     mysqli_stmt_execute($stmt);
@@ -37,9 +35,8 @@
     <main class="flex-grow-1 py-4 py-md-5">
         <div class="container">
 
-            <section id="animais" class="pt-5">
-                <h2 class="mb-1">Animais para adoção</h2>
-                <p class="text-secondary mb-4">Conheça quem está esperando por uma família.</p>
+            <section id="animais" class="pt-2">
+                <h2 class="mb-5">Animais para adoção</h2>
 
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     <?php if(mysqli_num_rows($animais) === 0){ ?>
@@ -68,35 +65,19 @@
                                     <p class="animal-desc mb-2"><?= h($animal['descricao_animal']) ?></p>
                                     <p class="text-secondary small mb-3">ONG: <?= h($animal['nome_ong']) ?></p>
                                     <a class="btn btn-primary w-100 mt-auto" href="<?= $logado ? '#' : 'login.php' ?>">Quero adotar</a>
+
+                                    <!--verifica pra so admin ver o botao de excluir e envia id_animal para prox arquivo-->
+                                    <?php if($nivel_menu === 1){ ?>
+                                        <form action="../submit/submit_excluir_animal.php" method="post" class="mt-2">
+                                            <input type="hidden" name="id_animal" value="<?= (int) $animal["id_animal"] ?>">
+                                            <button type="submit" class="btn btn-outline-danger w-100">Remover</button>
+                                        </form>
+                                    <?php } ?>
                                 </div>
                             </article>
                         </div>
                     <?php } ?>
                 </div>
-
-            <?php
-                $nivel_atual = (int) ($_SESSION['nivel_usuario'] ?? 0);
-            ?>
-            <section class="role-panel mt-5">
-                <div>
-                    <h2 class="h4 mb-1">
-                        <?php if(!$logado){ ?>Quer adotar?<?php } elseif($nivel_atual === 1){ ?>Você é administrador<?php } elseif($nivel_atual === 2){ ?>Você representa uma ONG<?php } else { ?>Você é um usuário adotante<?php } ?>
-                    </h2>
-                    <p class="mb-0">
-                        <?php if(!$logado){ ?>Crie uma conta ou entre para enviar pedidos de adoção.<?php } elseif($nivel_atual === 1){ ?>Você gerencia a plataforma e cadastra as ONGs parceiras.<?php } elseif($nivel_atual === 2){ ?>Sua ONG apresenta os animais para adoção e responde aos interessados.<?php } else { ?>Você pode conhecer os animais e enviar pedidos de adoção.<?php } ?>
-                    </p>
-                </div>
-                <?php if(!$logado){ ?>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a class="btn btn-primary btn-lg" href="cadastro.php">Criar conta</a>
-                        <a class="btn btn-outline-secondary btn-lg" href="login.php">Entrar</a>
-                    </div>
-                <?php } elseif($nivel_atual === 1){ ?>
-                    <a class="btn btn-primary btn-lg" href="cadastro_ong.php">Cadastrar ONG</a>
-                <?php } elseif($nivel_atual === 2){ ?>
-                    <a class="btn btn-primary btn-lg" href="cadastro_animal.php">Cadastrar Animal</a>
-                <?php } ?>
-            </section>
 
         </div>
     </main>

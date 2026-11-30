@@ -229,7 +229,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .animal-photo {
+    position: relative;
     aspect-ratio: 4 / 3;
+    overflow: hidden;
     display: grid;
     place-items: center;
     background: var(--sun-soft);
@@ -239,6 +241,8 @@ h1, h2, h3, h4, h5, h6,
 .animal-photo svg { width: 28%; transform: rotate(-12deg); }
 
 .animal-photo img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

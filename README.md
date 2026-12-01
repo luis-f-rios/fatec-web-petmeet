@@ -1,6 +1,6 @@
-# [NOME DO PROJETO]
+# PetMeet
 
-> [Frase curta que resume o projeto. Ex.: Plataforma web que conecta ONGs de resgate de animais a pessoas interessadas em adotar.]
+> Plataforma web que conecta ONGs de resgate de animais a pessoas interessadas em adotar
 
 Projeto de Curricularização da Extensão — 4º semestre de Análise e Desenvolvimento de Sistemas (ADS)
 **Disciplinas:** Programação Web (PHP) e Banco de Dados (MySQL)
@@ -13,10 +13,10 @@ Projeto de Curricularização da Extensão — 4º semestre de Análise e Desenv
 
 | Nome | GitHub |
 |---|---|
-| [Nome do integrante 1] | [@usuario](https://github.com/usuario) |
-| [Nome do integrante 2] | [@usuario](https://github.com/usuario) |
-| [Nome do integrante 3] | [@usuario](https://github.com/usuario) |
-| [Nome do integrante 4] | [@usuario](https://github.com/usuario) |
+| [Artur Rabello] | [@usuario](https://github.com/usuario) |
+| [Luis Fernando] | [@usuario](https://github.com/usuario) |
+| [Miguel Angelo] | [@usuario](https://github.com/usuario) |
+| [Rafale Spazi] | [@usuario](https://github.com/usuario) |
 
 ---
 

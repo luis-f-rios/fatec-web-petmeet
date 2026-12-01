@@ -17,17 +17,35 @@
             <div class="collapse navbar-collapse" id="menuPrincipal">
                 <ul class="navbar-nav me-auto mb-2 mb-md-0">
                     <li class="nav-item">
-                        <a class="nav-link <?= $pagina_atual === 'index.php' ? 'active' : '' ?>" href="index.php">Início</a>
+                        <a class="nav-link" href="index.php">Início</a>
                     </li>
                     <?php if($nivel_menu === 1){ ?>
                     <li class="nav-item">
-                        <a class="nav-link <?= $pagina_atual === 'cadastro_ong.php' ? 'active' : '' ?>" href="cadastro_ong.php">Cadastrar ONG</a>
+                        <a class="nav-link" href="cadastro_ong.php">Cadastrar ONG</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorio_usuarios.php">Usuários</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorio_animais.php">Animais</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorio_pedidos_adocao.php">Pedidos de adoção</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorio_ongs.php">ONGs</a>
                     </li>
                     <?php } ?>
 
                     <?php if($nivel_menu === 2){ ?>
                     <li class="nav-item">
-                        <a class="nav-link <?= $pagina_atual === 'cadastro_animal.php' ? 'active' : '' ?>" href="cadastro_animal.php">Cadastrar Animal</a>
+                        <a class="nav-link" href="cadastro_animal.php">Cadastrar Animal</a>
+                    </li>
+                    <?php } ?>
+
+                    <?php if($nivel_menu === 3){ ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="meus_pedidos.php">Meus pedidos</a>
                     </li>
                     <?php } ?>
                 </ul>

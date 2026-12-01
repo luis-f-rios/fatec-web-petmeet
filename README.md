@@ -13,16 +13,16 @@ Projeto de Curricularização da Extensão — 4º semestre de Análise e Desenv
 
 | Nome | GitHub |
 |---|---|
-| Artur Rabello | [@usuario](https://github.com/usuario) |
-| Luis Fernando | [@usuario](https://github.com/usuario) |
-| Miguel Angelo | [@usuario](https://github.com/usuario) |
-| Rafale Spazi | [@usuario](https://github.com/usuario) |
+| Artur Rabello | [Artur-Rabello](https://github.com/Artur-Rabello) |
+| Luis Fernando | [luis-f-rios](https://github.com/luis-f-rios) |
+| Miguel Angelo | [miguel336826](https://github.com/miguel336826) |
+| Rafael Spaziani | [Rafaspaziani](https://github.com/Rafaspaziani) |
 
 ---
 
 ## Sobre o projeto
 
-[Descreva em 3 a 5 linhas: qual problema o sistema resolve, para quem ele foi feito e qual a ligação com a extensão universitária.]
+Muitas ONGs resgatam e cuidam de animais, mas têm dificuldade de divulgá-los para quem quer adotar.
 
 O sistema conecta **ONGs** que resgatam e cuidam de animais a **pessoas** que querem adotar. As ONGs cadastram os animais disponíveis (com foto) e o público consegue visualizá-los na página inicial.
 
@@ -115,7 +115,7 @@ Nome do banco: `db_adocao`
 **1. Baixe o projeto**
 
 ```bash
-git clone [LINK DO REPOSITÓRIO NO GITHUB]
+git clone https://github.com/luis-f-rios/fatec-web-petmeet
 ```
 
 Ou baixe o `.zip` e extraia.
@@ -123,7 +123,7 @@ Ou baixe o `.zip` e extraia.
 **2. Coloque a pasta no servidor local**
 
 Copie a pasta do projeto para dentro do diretório `htdocs` do XAMPP, por exemplo:
-`C:\xampp\htdocs\[NOME-DA-PASTA]`
+`C:\xampp\htdocs\fatec-web-petmeet`
 
 **3. Inicie os serviços**
 
@@ -151,7 +151,7 @@ $db    = "db_adocao";
 **6. Acesse o sistema**
 
 ```
-http://localhost/[NOME-DA-PASTA]/pages/index.php
+http://localhost/fatec-web-petmeet/pages/index.php
 ```
 
 ---
@@ -186,7 +186,7 @@ Use a conta de administrador criada pelo script SQL:
 
 ## Links do projeto
 
-- **Repositório no GitHub:** [LINK DO REPOSITÓRIO]
+- **Repositório no GitHub:** [[LINK DO REPOSITÓRIO]](https://github.com/luis-f-rios/fatec-web-petmeet)
 - **Vídeo do sistema funcionando (YouTube):** [LINK DO VÍDEO]
 - **Relatório:** [LINK OU CAMINHO DO ARQUIVO]
 - **Manual de utilização:** [LINK OU CAMINHO DO ARQUIVO]
@@ -200,4 +200,4 @@ Projeto acadêmico, desenvolvido para fins educacionais.
 
 ---
 
-*[NOME DA FACULDADE] — [ANO/SEMESTRE]*
+*Fatec - Ararquara — 2° Ano/4° Semestre*

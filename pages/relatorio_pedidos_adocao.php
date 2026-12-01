@@ -3,6 +3,10 @@
     require_once "../auth/auth_login_admin.php";
     require_once "../submit/consulta_pedidos.php";
     include "../includes/header.php";
+
+    $msg = $_SESSION["msg"] ?? null;
+    $msg_tipo = $_SESSION["msg_tipo"] ?? "danger";
+    unset($_SESSION["msg"], $_SESSION["msg_tipo"]);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -14,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="../css/css.css" rel="stylesheet">
-    <title>Animaiss</title>
+    <title>Pedidos de adoção</title>
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -23,14 +27,52 @@
 
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-2 mb-3">
                 <div>
-                    <h1 class="h3 mb-1">Relatório de Animais</h1>
-                    <span class="">Total: <?= mysqli_num_rows($pedidos) ?></span>
+                    <h1 class="h3 mb-1">Relatório de pedidos de adoção</h1>
+                    <span class="">Total: <?= mysqli_num_rows($adocoes) ?></span>
                 </div>
             </div>
 
+            <?php if($msg){ ?>
+                <div class="alert alert-<?= $msg_tipo === 'success' ? 'success' : 'danger' ?>" role="alert"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?></div>
+            <?php } ?>
+
             <div class="card animal-card">
                 <div class="table-responsive">
-                    
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Animal</th>
+                                <th scope="col">Adotante</th>
+                                <th scope="col">E-mail</th>
+                                <th scope="col">Data</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Mensagem</th>
+                                <th scope="col"><span class="visually-hidden">Ações</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php while($p = mysqli_fetch_assoc($adocoes)){ ?>
+                                <tr>
+                                    <td><?= (int) $p["id_adocao"] ?></td>
+                                    <td class="fw-semibold"><?= h($p["nome_animal"]) ?></td>
+                                    <td><?= h($p["nome_adotante"]) ?></td>
+                                    <td><?= h($p["email_usuario"]) ?></td>
+                                    <td><?= h($p["data_formatada"]) ?></td>
+                                    <td><span class="badge animal-tag"><?= h(ucfirst($p["status_adocao"])) ?></span></td>
+                                    <td class="text-break" style="max-width: 22rem;"><?= h($p["mensagem_adocao"]) !== "" ? h($p["mensagem_adocao"]) : "-" ?></td>
+                                    <!--botao de excluir-->
+                                    <td class="text-end">
+                                        <form action="../submit/submit_excluir_relatorio.php" method="post">
+                                            <input type="hidden" name="tipo" value="adocao">
+                                            <input type="hidden" name="id" value="<?= (int) $p['id_adocao'] ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

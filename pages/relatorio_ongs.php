@@ -3,6 +3,10 @@
     require_once "../auth/auth_login_admin.php";
     require_once "../submit/consulta_ongs.php";
     include "../includes/header.php";
+
+    $msg = $_SESSION["msg"] ?? null;
+    $msg_tipo = $_SESSION["msg_tipo"] ?? "danger";
+    unset($_SESSION["msg"], $_SESSION["msg_tipo"]);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -28,6 +32,10 @@
                 </div>
             </div>
 
+            <?php if($msg){ ?>
+                <div class="alert alert-<?= $msg_tipo === 'success' ? 'success' : 'danger' ?>" role="alert"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?></div>
+            <?php } ?>
+
             <div class="card animal-card">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -38,6 +46,7 @@
                                 <th scope="col">E-mail</th>
                                 <th scope="col">Telefone</th>
                                 <th scope="col">Endereço</th>
+                                <th scope="col"><span class="visually-hidden">Ações</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -48,6 +57,14 @@
                                     <td><?= h($o["email_usuario"]) ?></td>
                                     <td><?= h($o["telefone_usuario"]) !== "" ? h($o["telefone_usuario"]) : "-" ?></td>
                                     <td><?= h($o["endereco_usuario"]) !== "" ? h($o["endereco_usuario"]) : "-" ?></td>
+                                    <!--botao de excluir-->
+                                    <td class="text-end">
+                                        <form action="../submit/submit_excluir_relatorio.php" method="post">
+                                            <input type="hidden" name="tipo" value="ong">
+                                            <input type="hidden" name="id" value="<?= (int) $o['id_usuario'] ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                        </form>
+                                    </td>
                                 </tr>
                             <?php } ?>
                         </tbody>

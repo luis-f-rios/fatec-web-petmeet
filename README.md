@@ -3,9 +3,9 @@
 > Plataforma web que conecta ONGs de resgate de animais a pessoas interessadas em adotar
 
 Projeto de Curricularização da Extensão — 4º semestre de Análise e Desenvolvimento de Sistemas (ADS)
-**Disciplinas:** Programação Web (PHP) e Banco de Dados (MySQL)
+**Disciplina:** Eletiva I - Programação Web
 **Professor:** Me. Leonardo José de Lima Ferrucci
-**Instituição:** [NOME DA FACULDADE / UNIDADE]
+**Instituição:** Fatec - Araraquara
 
 ---
 

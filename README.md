@@ -13,10 +13,10 @@ Projeto de Curricularização da Extensão — 4º semestre de Análise e Desenv
 
 | Nome | GitHub |
 |---|---|
-| [Artur Rabello] | [@usuario](https://github.com/usuario) |
-| [Luis Fernando] | [@usuario](https://github.com/usuario) |
-| [Miguel Angelo] | [@usuario](https://github.com/usuario) |
-| [Rafale Spazi] | [@usuario](https://github.com/usuario) |
+| Artur Rabello | [@usuario](https://github.com/usuario) |
+| Luis Fernando | [@usuario](https://github.com/usuario) |
+| Miguel Angelo | [@usuario](https://github.com/usuario) |
+| Rafale Spazi | [@usuario](https://github.com/usuario) |
 
 ---
 

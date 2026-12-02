@@ -1,5 +1,5 @@
 <?php
-    session_start();
+    require_once "../auth/auth_login_admin.php"; //só administrador (nível 1)
     require_once "../config/conecta.php";
 
     $nome = $_POST["input_nome"];
@@ -26,9 +26,6 @@
     //cria sessão de login
     if($qtd == 1){
         session_regenerate_id(true);
-        $_SESSION['id_usuario'] = $ult;
-        $_SESSION['nome_usuario'] = $nome;
-        $_SESSION['nivel_usuario'] = $nivel;
         header("location: ../pages/index.php");
         exit;
     }

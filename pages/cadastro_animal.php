@@ -1,12 +1,13 @@
 <?php
     require_once "../config/conecta.php";
+    require_once "../auth/auth_login_ong.php";
     if(session_status() === PHP_SESSION_NONE){
         session_start();
     }
     include "../includes/header.php";
     
     $msg = $_SESSION['msg'] ?? null;
-    unset($_SESSION['msg']);  
+    unset($_SESSION['msg']);
 ?>
 
 <!DOCTYPE html>

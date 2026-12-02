@@ -41,6 +41,10 @@
                     <li class="nav-item">
                         <a class="nav-link" href="cadastro_animal.php">Cadastrar Animal</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="pedidos_ong.php">Pedidos de adoção</a>
+                    </li>
                     <?php } ?>
 
                     <?php if($nivel_menu === 3){ ?>

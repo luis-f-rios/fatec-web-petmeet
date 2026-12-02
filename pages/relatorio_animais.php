@@ -41,16 +41,52 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th scope="col">Código</th>
-                                <th scope="col">Nome</th>
-                                <th scope="col">Espécie</th>
-                                <th scope="col">Raça</th>
-                                <th scope="col">Sexo</th>
-                                <th scope="col">Porte</th>
-                                <th scope="col">Idade</th>
-                                <th scope="col">Status</th>
-                                <th scope="col">ONG</th>
-                                <th scope="col"><span class="visually-hidden">Ações</span></th>
+                                <th>
+                                    <a href="?ordem=codigo&direcao=<?= ($ordemAtual == 'codigo' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Código <?= $ordemAtual == 'codigo' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=nome&direcao=<?= ($ordemAtual == 'nome' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Nome <?= $ordemAtual == 'nome' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=especie&direcao=<?= ($ordemAtual == 'especie' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Espécie <?= $ordemAtual == 'especie' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=raca&direcao=<?= ($ordemAtual == 'raca' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Raça <?= $ordemAtual == 'raca' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=sexo&direcao=<?= ($ordemAtual == 'sexo' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Sexo <?= $ordemAtual == 'sexo' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=porte&direcao=<?= ($ordemAtual == 'porte' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Porte <?= $ordemAtual == 'porte' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=idade&direcao=<?= ($ordemAtual == 'idade' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Idade <?= $ordemAtual == 'idade' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=status&direcao=<?= ($ordemAtual == 'status' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Status <?= $ordemAtual == 'status' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=ong&direcao=<?= ($ordemAtual == 'ong' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        ONG <?= $ordemAtual == 'ong' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th><span class="visually-hidden">Ações</span></th>
                             </tr>
                         </thead>
                         <tbody>

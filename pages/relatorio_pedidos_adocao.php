@@ -41,14 +41,38 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th scope="col">Código</th>
-                                <th scope="col">Animal</th>
-                                <th scope="col">Adotante</th>
-                                <th scope="col">E-mail</th>
-                                <th scope="col">Data</th>
-                                <th scope="col">Status</th>
-                                <th scope="col">Mensagem</th>
-                                <th scope="col"><span class="visually-hidden">Ações</span></th>
+                                <th>
+                                    <a href="?ordem=codigo&direcao=<?= ($ordemAtual == 'codigo' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Código <?= $ordemAtual == 'codigo' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=animal&direcao=<?= ($ordemAtual == 'animal' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Animal <?= $ordemAtual == 'animal' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=adotante&direcao=<?= ($ordemAtual == 'adotante' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Adotante <?= $ordemAtual == 'adotante' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=email&direcao=<?= ($ordemAtual == 'email' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        E-mail <?= $ordemAtual == 'email' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=data&direcao=<?= ($ordemAtual == 'data' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Data <?= $ordemAtual == 'data' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="?ordem=status&direcao=<?= ($ordemAtual == 'status' && $direcaoAtual == 'ASC') ? 'DESC' : 'ASC' ?>" class="text-dark text-decoration-none">
+                                        Status <?= $ordemAtual == 'status' ? ($direcaoAtual == 'ASC' ? '↑' : '↓') : '' ?>
+                                    </a>
+                                </th>
+                                <th>Mensagem</th>
+                                <th><span class="visually-hidden">Ações</span></th>
                             </tr>
                         </thead>
                         <tbody>

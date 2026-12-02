@@ -18,13 +18,13 @@
 
     $erro = "";
     if($nome === "" || $especie === "" || $raca === "" || $descricao === ""){
-        $erro = "Preencha todos os campos.";
+        $erro = "Preencha todos os campos";
     } elseif(!in_array($sexo, ["Macho", "Fêmea"], true)){
-        $erro = "Selecione o sexo do animal.";
+        $erro = "Selecione o sexo do animal";
     } elseif(!in_array($porte, ["Grande", "Médio", "Pequeno"], true)){
-        $erro = "Selecione o porte do animal.";
-    } elseif(filter_var($idade, FILTER_VALIDATE_INT, ["options" => ["min_range" => 0, "max_range" => 150]]) === false){
-        $erro = "Informe uma idade válida.";
+        $erro = "Selecione o porte do animal";
+    } elseif(filter_var($idade, FILTER_VALIDATE_INT, ["options" => ["min_range" => 0, "max_range" => 100]]) === false){
+        $erro = "Informe uma idade de até 100";
     }
 
     $arquivo = $_FILES["input_imagem"];
@@ -33,12 +33,12 @@
         if(!$arquivo || $arquivo["error"] !== UPLOAD_ERR_OK){
             $erro = "Não foi possível enviar a imagem.";
         } elseif($arquivo["size"] > 2 * 1024 * 1024){
-            $erro = "A imagem deve ter no máximo 2 MB.";
+            $erro = "A imagem deve ter no máximo 2 MB";
         } else {
             $permitidos = [IMAGETYPE_JPEG => "jpg", IMAGETYPE_PNG => "png", IMAGETYPE_WEBP => "webp"];
             $info = @getimagesize($arquivo["tmp_name"]);
             if($info === false || !isset($permitidos[$info[2]])){
-                $erro = "Envie uma imagem JPG, PNG ou WEBP.";
+                $erro = "Envie uma imagem JPG, PNG ou WEBP";
             } else {
                 $ext = $permitidos[$info[2]];
             }

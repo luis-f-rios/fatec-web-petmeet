@@ -16,9 +16,8 @@ INSERT INTO usuario(id_usuario, nome_usuario, senha_usuario, salt_usuario, email
 (5, 'Focinho Feliz',           '', '', 'contato@focinhofeliz.exemplo.com',   '(16) 99999-0005', 'Rua dos Girassóis, 305 - Vila Harmonia, Araraquara/SP', 2),
 (6, 'Cantinho Animal',         '', '', 'contato@cantinhoanimal.exemplo.com', '(16) 99999-0006', 'Rua das Palmeiras, 60 - Santana, Araraquara/SP',      2);
 
-/* ---------------------------------------------------------------
-   Usuarios (nivel 3)
-   --------------------------------------------------------------- */
+/* Usuarios (nivel 3) */
+
 INSERT INTO usuario(id_usuario, nome_usuario, senha_usuario, salt_usuario, email_usuario, telefone_usuario, endereco_usuario, nivel_usuario) VALUES
 (7,  'Ana Beatriz Souza',      '', '', 'ana.souza@exemplo.com',      '(16) 98888-0007', NULL, 3),
 (8,  'Bruno Henrique Lima',    '', '', 'bruno.lima@exemplo.com',     '(16) 98888-0008', NULL, 3),
@@ -31,18 +30,13 @@ INSERT INTO usuario(id_usuario, nome_usuario, senha_usuario, salt_usuario, email
 (15, 'Isabela Carvalho Ramos', '', '', 'isabela.ramos@exemplo.com',  '(16) 98888-0015', NULL, 3),
 (16, 'João Pedro Teixeira',    '', '', 'joao.teixeira@exemplo.com',  '(16) 98888-0016', NULL, 3);
 
-/* Mesmo esquema do sistema: salt = SHA-256(login/e-mail) e senha = SHA-256(senha + salt). Nao altera o admin (id 1). */
 UPDATE usuario
 SET salt_usuario  = SHA2(email_usuario, 256),
     senha_usuario = SHA2(CONCAT('Senha@123', SHA2(email_usuario, 256)), 256)
 WHERE id_usuario > 1;
 
-/* ---------------------------------------------------------------
-   Animais (12)
-   ONG 2 (Patas do Bem): 5 | ONG 3 (Amigos de Quatro Patas): 3
-   ONG 4 (Lar dos Bichinhos): 3 | ONG 5 (Focinho Feliz): 1 | ONG 6 (Cantinho Animal): 0
-   Animais com pedido pendente ou aprovado ficam como 'reservado', como o sistema faz.
-   --------------------------------------------------------------- */
+/* Animais (12) */
+
 INSERT INTO animal(id_animal, nome_animal, especie_animal, raca_animal, sexo_animal, porte_animal, idade_animal, descricao_animal, status_animal, imagem_animal, id_usuario) VALUES
 (1,  'Thor',    'Cachorro', 'SRD (vira-lata)', 'Macho', 'Grande',  3, 'Brincalhão e muito carinhoso. Convive bem com crianças e adora passear.',                 'reservado',  'cachorro01.jpg', 2),
 (2,  'Mel',     'Cachorro', 'SRD (vira-lata)', 'Fêmea', 'Médio',   2, 'Dócil e tranquila, já é castrada e vacinada. Ideal para apartamento.',                  'disponivel', 'cachorro02.jpg', 2),
@@ -57,13 +51,8 @@ INSERT INTO animal(id_animal, nome_animal, especie_animal, raca_animal, sexo_ani
 (11, 'Amora',   'Cachorro', 'SRD (vira-lata)', 'Fêmea', 'Médio',   1, 'Filhote cheio de energia, em fase de aprendizado de comandos básicos.',                'disponivel', 'cachorro08.jpg', 4),
 (12, 'Tobias',  'Gato',     'SRD',             'Macho', 'Médio',   5, 'Gato adulto, tranquilo e independente. Ótimo para quem trabalha fora.',                'disponivel', 'gato04.jpg',     5);
 
-/* ---------------------------------------------------------------
-   Pedidos de adocao (5)
-   Usuarios 7, 8, 9 e 10 fazem pedidos (a Ana faz dois). Os usuarios 11 a 16 nao fazem nenhum.
-   Atencao: o sistema ainda nao tem tela para aprovar/recusar; os status
-   'aprovado' e 'recusado' abaixo existem so para demonstrar os relatorios e "Meus pedidos".
-   O pedido recusado (Amora) deixa o animal 'disponivel'.
-   --------------------------------------------------------------- */
+/* Pedidos de adocao (5) */
+
 INSERT INTO adocao(id_adocao, mensagem_adocao, status_adocao, data_adocao, id_animal, id_usuario) VALUES
 (1, 'Tenho quintal grande e já criei cachorros de porte grande. Gostaria muito de adotar o Thor.',        'pendente', '2026-11-20 14:30:00', 1, 7),
 (2, 'Moro com meu marido e queremos um gatinho para fazer companhia. Podemos buscar quando for preciso.', 'pendente', '2026-11-22 09:15:00', 9, 7),

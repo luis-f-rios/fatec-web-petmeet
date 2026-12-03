@@ -71,7 +71,7 @@
                                     <td class="fw-semibold"><?= h($u["nome_usuario"]) ?></td>
                                     <td><?= h($u["email_usuario"]) ?></td>
                                     <td><?= h($u["telefone_usuario"]) !== "" ? h($u["telefone_usuario"]) : "-" ?></td>
-                                    <!--botao de excluir-->
+
                                     <td class="text-end">
                                         <form action="../submit/submit_excluir_relatorio.php" method="post">
                                             <input type="hidden" name="tipo" value="usuario">

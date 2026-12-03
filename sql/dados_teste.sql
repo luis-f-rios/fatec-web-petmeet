@@ -1,15 +1,14 @@
 /*
-    DADOS DE TESTE
+   DADOS DE TESTE
 
-    Login de TODAS as contas de teste (ONGs e usuarios): senha  Senha@123
-    O login e o e-mail de cada conta. Todos os nomes, e-mails e telefones sao ficticios.
+   Login de TODAS as contas de teste (ONGs e usuarios): O login e o e-mail de cada conta. A senha: Senha@123
 */
+
 
 USE db_adocao;
 
-/* ---------------------------------------------------------------
-   ONGs (nivel 2)
-   --------------------------------------------------------------- */
+/* ONGs (nivel 2) */
+
 INSERT INTO usuario(id_usuario, nome_usuario, senha_usuario, salt_usuario, email_usuario, telefone_usuario, endereco_usuario, nivel_usuario) VALUES
 (2, 'Patas do Bem',            '', '', 'contato@patasdobem.exemplo.com',     '(16) 99999-0002', 'Rua das Acácias, 120 - Vila Xavier, Araraquara/SP',   2),
 (3, 'Amigos de Quatro Patas',  '', '', 'contato@amigos4patas.exemplo.com',   '(16) 99999-0003', 'Av. dos Ipês, 450 - Centro, Araraquara/SP',           2),

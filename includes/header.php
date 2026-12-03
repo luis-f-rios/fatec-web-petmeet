@@ -1,5 +1,4 @@
 <?php
-    //leitura da sessao pra montar o menu
     $pagina_atual = basename($_SERVER['PHP_SELF']);
     $logado = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['id_usuario']);
     $nivel_menu = $logado ? (int) ($_SESSION['nivel_usuario'] ?? 0) : 0;

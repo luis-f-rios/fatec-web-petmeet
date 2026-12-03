@@ -1,23 +1,22 @@
 DROP DATABASE IF EXISTS db_adocao;
-CREATE DATABASE db_adocao CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;/*permite acentos*/
+CREATE DATABASE db_adocao CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_adocao;
 
 CREATE TABLE IF NOT EXISTS usuario(
     id_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     nome_usuario VARCHAR(255) NOT NULL,
-    senha_usuario CHAR(64) NOT NULL,/*senha_usuario=SHA-256(senha+salt), salt_usuario=SHA-256(login)*/
+    senha_usuario CHAR(64) NOT NULL,
     salt_usuario CHAR(64) NOT NULL,
     email_usuario VARCHAR(255) NOT NULL,
     telefone_usuario VARCHAR(20),
-    endereco_usuario VARCHAR(255), /*Endereco visivel apenas para cadastrar ongs*/
-    nivel_usuario INT NOT NULL DEFAULT 3,/*1=admin, 2=ong, 3=usuario comum*/
+    endereco_usuario VARCHAR(255),
+    nivel_usuario INT NOT NULL DEFAULT 3,
     UNIQUE(email_usuario)
 )AUTO_INCREMENT = 1;
 
-/*criar primeiro admin*/
 INSERT INTO usuario(id_usuario, nome_usuario, senha_usuario, salt_usuario, email_usuario, nivel_usuario) 
 VALUES (1, "Administrador", SHA2(CONCAT("Admin@123", SHA2("admin", 256)), 256), SHA2("admin", 256), "admin@email.com", 1);
-/*senha: Admin@123*/
+
 
 CREATE TABLE IF NOT EXISTS animal(
     id_animal INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -28,7 +27,7 @@ CREATE TABLE IF NOT EXISTS animal(
     porte_animal VARCHAR(20) NOT NULL,
     idade_animal INT,
     descricao_animal TEXT,
-    descricao_ong TEXT, /*descricao que a ONG vai atualizar regularmente*/
+    descricao_ong TEXT,
     status_animal VARCHAR(20) NOT NULL DEFAULT "disponivel",
     imagem_animal VARCHAR(255),
     id_usuario INT NOT NULL,

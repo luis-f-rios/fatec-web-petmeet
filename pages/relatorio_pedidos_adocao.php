@@ -85,7 +85,7 @@
                                     <td><?= h($p["data_formatada"]) ?></td>
                                     <td><span class="badge animal-tag"><?= h(ucfirst($p["status_adocao"])) ?></span></td>
                                     <td class="text-break" style="max-width: 22rem;"><?= h($p["mensagem_adocao"]) !== "" ? h($p["mensagem_adocao"]) : "-" ?></td>
-                                    <!--botao de excluir-->
+
                                     <td class="text-end">
                                         <form action="../submit/submit_excluir_relatorio.php" method="post">
                                             <input type="hidden" name="tipo" value="adocao">

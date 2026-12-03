@@ -38,7 +38,7 @@
                     <?php } ?>
 
                     <?php while($animal = mysqli_fetch_assoc($animais)){ ?>
-                        <!--ver se o animal esta disponivel-->
+
                         <?php $disponivel = ($animal['status_animal'] === 'disponivel'); ?>
 
                         <div class="col">
@@ -72,12 +72,10 @@
                                         <a class="btn btn-primary w-100 mt-auto" href="form_adocao.php?id=<?= (int) $animal['id_animal'] ?>">Quero adotar</a>
                                     <?php } ?>
                                     
-                                    <!--so ong pode editar animal-->
                                     <?php if($nivel_menu === 2 && (int) $animal['id_usuario'] === (int) $_SESSION['id_usuario']){ ?>
                                         <a class="btn btn-outline-primary w-100 mt-auto" href="editar_animal.php?id=<?= (int) $animal['id_animal'] ?>">Editar animal</a>
                                     <?php } ?>
 
-                                    <!--verifica pra so admin ver o botao de excluir e envia id_animal para prox arquivo-->
                                     <?php if($nivel_menu === 1){ ?>
                                         <form action="../submit/submit_excluir_animal.php" method="post" class="mt-2">
                                             <input type="hidden" name="id_animal" value="<?= (int) $animal["id_animal"] ?>">

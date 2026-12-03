@@ -20,7 +20,6 @@
     <?php include "../includes/header.php"; ?>
 
     <?php
-        //mensagem de erro gravada por submit_login.php (exibida uma vez)
         $msg = $_SESSION['msg'] ?? null;
         unset($_SESSION['msg']);
     ?>

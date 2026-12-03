@@ -5,7 +5,6 @@
     require_once "../submit/consulta_pedidos_ong.php";
     include "../includes/header.php";
 
-    //mensagem de resultado da resposta ao pedido
     $msg = $_SESSION["msg"] ?? null;
     $msg_tipo = $_SESSION["msg_tipo"] ?? "danger";
     unset($_SESSION["msg"], $_SESSION["msg_tipo"]);

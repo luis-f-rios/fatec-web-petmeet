@@ -101,7 +101,7 @@
                                     <td><?= $a["idade_animal"] !== null ? (int) $a["idade_animal"] : "-" ?></td>
                                     <td><span class="badge animal-tag"><?= h(ucfirst($a["status_animal"])) ?></span></td>
                                     <td><?= h($a["nome_ong"]) ?></td>
-                                    <!--botao de excluir-->
+
                                     <td class="text-end">
                                         <form action="../submit/submit_excluir_relatorio.php" method="post">
                                             <input type="hidden" name="tipo" value="animal">
